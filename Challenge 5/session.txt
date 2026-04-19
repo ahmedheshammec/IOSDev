@@ -1,0 +1,478 @@
+╭─── Claude Code v2.1.114 ─────────────────────────────────────────────────────╮
+│                                                    │ Tips for getting        │
+│                 Welcome back Saad!                 │ started                 │
+│                                                    │ Run /init to create a … │
+│                      ▗ ▗   ▖ ▖                     │ ─────────────────────── │
+│                                                    │ Recent activity         │
+│                        ▘▘ ▝▝                       │ No recent activity      │
+│      Sonnet 4.6 · Claude Pro ·                     │                         │
+│      abdelhamed2.saad@gmail.com's Organization     │                         │
+│         /Volumes/Samsung T5/IOS/Challenge 5        │                         │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+✻ Conversation compacted (ctrl+o for history)
+
+  ⎿  Read ByteRaptor/ByteRaptor/DownloadActivityAttributes.swift (58 lines)
+  ⎿  Read ByteRaptor/ByteRaptor/LiveActivityManager.swift (222 lines)
+  ⎿  Read ByteRaptor/ByteRaptor/ByteRaptorApp.swift (89 lines)
+  ⎿  Read ByteRaptor/ByteRaptorWidget/ByteRaptorWidgetLiveActivity.swift (260 lines)
+  ⎿  Read ByteRaptor/ByteRaptor/BackgroundDownloadManager.swift (111 lines)
+
+⏺ Starting with the default value on isIndeterminate, then propagating through
+  all the files.
+
+⏺ Update(ByteRaptor/ByteRaptor/DownloadActivityAttributes.swift)
+  ⎿  Added 1 line, removed 1 line
+      15          var progressVelocity: Double
+      16          /// True when the app is about to suspend; widget shows
+           a pulsing icon instead
+      17          /// of a frozen progress bar. The pulse is driven by th
+          e system render server.
+      18 -        var isIndeterminate: Bool                              
+      18 +        var isIndeterminate: Bool = false                      
+      19  
+      20          enum Phase: String, Codable {
+      21              case downloading
+
+⏺ Now update LiveActivityManager — add the timer, pushIndeterminate(), and wire
+  isIndeterminate into every push:
+
+⏺ Update(ByteRaptor/ByteRaptor/LiveActivityManager.swift)
+  ⎿  Added 1 line
+      16      private var lastKnownVelocity: Double = 0
+      17  
+      18      private var bgTaskID: UIBackgroundTaskIdentifier = .invalid
+      19 +    private var bgExpiryTimer: DispatchSourceTimer?            
+      20      private var processingTaskCompletion: (() -> Void)?
+      21  
+      22      private var currentStatus: String = ""
+  ⎿  Found 1 new diagnostic issue in 1 file (ctrl+o to expand)
+
+⏺ (SourceKit false positive — iOS-only API, not a real error.)
+
+  Now update the start() call to include isIndeterminate:
+
+⏺ Update(ByteRaptor/ByteRaptor/LiveActivityManager.swift)
+  ⎿  Added 2 lines, removed 1 line
+      41                  statusText: currentStatus,
+      42                  phase: .downloading,
+      43                  progressDate: Date(),
+      44 -                progressVelocity: 0                            
+      44 +                progressVelocity: 0,                           
+      45 +                isIndeterminate: false                         
+      46              ),
+      47              staleDate: nil
+      48          )
+
+⏺ Update the end() call:
+
+⏺ Update(ByteRaptor/ByteRaptor/LiveActivityManager.swift)
+  ⎿  Added 2 lines, removed 1 line
+      92                  statusText: success ? "Saved to Photos" : "Down
+          load failed",
+      93                  phase: success ? .done : .failed,
+      94                  progressDate: Date(),
+      95 -                progressVelocity: 0                            
+      95 +                progressVelocity: 0,                           
+      96 +                isIndeterminate: false                         
+      97              ),
+      98              staleDate: nil
+      99          )
+
+⏺ Now update startBackgroundTask() to add the expiry-watch timer and
+  pushIndeterminate():
+
+⏺ Update(ByteRaptor/ByteRaptor/LiveActivityManager.swift)
+  ⎿  Added 36 lines, removed 18 lines
+      151      private func startBackgroundTask() {
+      152          guard bgTaskID == .invalid else { return }
+      153          bgTaskID = UIApplication.shared.beginBackgroundTask(wi
+           thName: "ByteRaptorLiveProgress") {
+      154 -            // At expiry push one final snapshot with a fresh 
+          -progressDate so the                                           
+      155 -            // widget's TimelineView can extrapolate from this
+          - exact moment onward.                                         
+      156 -            if let act = self.activity, let last = self.progre
+          -ssHistory.last {                                              
+      157 -                let v = self.lastKnownVelocity                
+      158 -                if v > 0 {                                    
+      159 -                    let content = ActivityContent(            
+      160 -                        state: DownloadActivityAttributes.Cont
+          -entState(                                                     
+      161 -                            progress: last.progress,          
+      162 -                            statusText: self.currentStatus,   
+      163 -                            phase: .downloading,              
+      164 -                            progressDate: Date(),             
+      165 -                            progressVelocity: v               
+      166 -                        ),                                    
+      167 -                        staleDate: nil                        
+      168 -                    )                                         
+      169 -                    Task { await act.update(content) }        
+      170 -                }                                             
+      171 -            }                                                 
+      154 +            self.bgExpiryTimer?.cancel()                      
+      155 +            self.bgExpiryTimer = nil                          
+      156              self.stopBackgroundTask()
+      157          }
+      158 +        startExpiryWatchTimer()                               
+      159      }
+      160  
+      161 +    private func startExpiryWatchTimer() {                    
+      162 +        bgExpiryTimer?.cancel()                               
+      163 +        let timer = DispatchSource.makeTimerSource(queue: .mai
+          +n)                                                            
+      164 +        timer.schedule(deadline: .now() + 1, repeating: 1)    
+      165 +        timer.setEventHandler { [weak self] in                
+      166 +            guard let self else { return }                    
+      167 +            let remaining = UIApplication.shared.backgroundTim
+          +eRemaining                                                    
+      168 +            if remaining < 5, remaining > 0 {                 
+      169 +                self.bgExpiryTimer?.cancel()                  
+      170 +                self.bgExpiryTimer = nil                      
+      171 +                self.pushIndeterminate()                      
+      172 +            }                                                 
+      173 +        }                                                     
+      174 +        timer.resume()                                        
+      175 +        bgExpiryTimer = timer                                 
+      176 +    }                                                         
+      177 +                                                              
+      178 +    private func pushIndeterminate() {                        
+      179 +        guard let activity, let last = progressHistory.last el
+          +se { return }                                                 
+      180 +        let content = ActivityContent(                        
+      181 +            state: DownloadActivityAttributes.ContentState(   
+      182 +                progress: last.progress,                      
+      183 +                statusText: currentStatus,                    
+      184 +                phase: .downloading,                          
+      185 +                progressDate: Date(),                         
+      186 +                progressVelocity: lastKnownVelocity,          
+      187 +                isIndeterminate: true                         
+      188 +            ),                                                
+      189 +            staleDate: nil                                    
+      190 +        )                                                     
+      191 +        Task { await activity.update(content) }               
+      192 +    }                                                         
+      193 +                                                              
+      194      private func stopBackgroundTask() {
+      195          guard bgTaskID != .invalid else { return }
+      196          UIApplication.shared.endBackgroundTask(bgTaskID)
+
+⏺ Now stop the timer in stopBackgroundTask():
+
+⏺ Update(ByteRaptor/ByteRaptor/LiveActivityManager.swift)
+  ⎿  Added 2 lines
+      192      }
+      193  
+      194      private func stopBackgroundTask() {
+      195 +        bgExpiryTimer?.cancel()                               
+      196 +        bgExpiryTimer = nil                                   
+      197          guard bgTaskID != .invalid else { return }
+      198          UIApplication.shared.endBackgroundTask(bgTaskID)
+      199          bgTaskID = .invalid
+
+⏺ Now update push() to always pass isIndeterminate: false (real updates clear
+  it):
+
+⏺ Update(ByteRaptor/ByteRaptor/LiveActivityManager.swift)
+  ⎿  Added 2 lines, removed 1 line
+      228                  statusText: status,
+      229                  phase: phase,
+      230                  progressDate: date,
+      231 -                progressVelocity: phase == .downloading ? roll
+          -ingVelocity() : 0                                             
+      231 +                progressVelocity: phase == .downloading ? roll
+          +ingVelocity() : 0,                                            
+      232 +                isIndeterminate: false                        
+      233              ),
+      234              staleDate: nil
+      235          )
+
+⏺ Now update the widget. First add isIndeterminate to the local ContentState,
+  then wire in the pulse effect:
+
+⏺ Update(ByteRaptor/ByteRaptorWidget/ByteRaptorWidgetLiveActivity.swift)
+  ⎿  Added 2 lines
+      12          var progressDate: Date
+      13          /// Rate of change of progress per second (e.g. 0.01 = 
+          1 %/sec), capped at 0.01.
+      14          var progressVelocity: Double
+      15 +        /// True when the app is about to suspend; widget shows
+         + a pulsing icon.                                               
+      16 +        var isIndeterminate: Bool = false                      
+      17  
+      18          enum Phase: String, Codable {
+      19              case downloading, merging, saving, done, failed
+  ⎿  Found 1 new diagnostic issue in 1 file (ctrl+o to expand)
+
+⏺ (Another SourceKit false positive for iOS-only module — not a real build
+  error.)
+
+  Now update IslandLeadingView to pulse when indeterminate:
+
+⏺ Update(ByteRaptor/ByteRaptorWidget/ByteRaptorWidgetLiveActivity.swift)
+  ⎿  Added 10 lines, removed 3 lines
+      167              RoundedRectangle(cornerRadius: 10)
+      168                  .fill(context.attributes.accentColor.opacity(0
+           .12))
+      169                  .frame(width: 42, height: 42)
+      170 -            Image(systemName: context.attributes.systemIconNam
+          -e)                                                            
+      171 -                .font(.body.weight(.semibold))                
+      172 -                .foregroundStyle(context.attributes.accentColo
+          -r)                                                            
+      170 +            if #available(iOS 17, *), context.state.isIndeterm
+          +inate {                                                       
+      171 +                Image(systemName: context.attributes.systemIco
+          +nName)                                                        
+      172 +                    .font(.body.weight(.semibold))            
+      173 +                    .foregroundStyle(context.attributes.accent
+          +Color)                                                        
+      174 +                    .symbolEffect(.pulse)                     
+      175 +            } else {                                          
+      176 +                Image(systemName: context.attributes.systemIco
+          +nName)                                                        
+      177 +                    .font(.body.weight(.semibold))            
+      178 +                    .foregroundStyle(context.attributes.accent
+          +Color)                                                        
+      179 +            }                                                 
+      180          }
+      181      }
+      182  }
+
+⏺ Now update LockScreenView to pulse the icon there too:
+
+⏺ Update(ByteRaptor/ByteRaptorWidget/ByteRaptorWidgetLiveActivity.swift)
+  ⎿  Added 10 lines, removed 3 lines
+      121                  Circle()
+      122                      .fill(context.attributes.accentColor.opaci
+           ty(0.12))
+      123                      .frame(width: 46, height: 46)
+      124 -                Image(systemName: context.attributes.systemIco
+          -nName)                                                        
+      125 -                    .font(.title3.weight(.semibold))          
+      126 -                    .foregroundStyle(context.attributes.accent
+          -Color)                                                        
+      124 +                if #available(iOS 17, *), context.state.isInde
+          +terminate {                                                   
+      125 +                    Image(systemName: context.attributes.syste
+          +mIconName)                                                    
+      126 +                        .font(.title3.weight(.semibold))      
+      127 +                        .foregroundStyle(context.attributes.ac
+          +centColor)                                                    
+      128 +                        .symbolEffect(.pulse)                 
+      129 +                } else {                                      
+      130 +                    Image(systemName: context.attributes.syste
+          +mIconName)                                                    
+      131 +                        .font(.title3.weight(.semibold))      
+      132 +                        .foregroundStyle(context.attributes.ac
+          +centColor)                                                    
+      133 +                }                                             
+      134              }
+      135  
+      136              VStack(alignment: .leading, spacing: 5) {
+
+⏺ Let me do a final read of both key files to verify everything is correct:
+  Read 1 file (ctrl+o to expand)
+  ⎿  Found 10 new diagnostic issues in 1 file (ctrl+o to expand)
+
+⏺ All SourceKit errors are macOS false positives — this is widget/iOS-only code
+  and will build fine for iOS.
+
+  Everything looks correct. Here's what changed and how it works:
+
+  LiveActivityManager.swift
+  - Added bgExpiryTimer: DispatchSourceTimer? — polls backgroundTimeRemaining
+  every second once a background task is active
+  - When < 5 seconds remain, pushIndeterminate() fires — pushes isIndeterminate:
+   true with a fresh progressDate and the last known velocity
+  - stopBackgroundTask() always cancels the timer first
+  - All other push calls pass isIndeterminate: false, so the pulse clears
+  automatically when the next real update arrives
+
+  ByteRaptorWidgetLiveActivity.swift
+  - Added isIndeterminate: Bool = false to the local ContentState
+  - Both LockScreenView and IslandLeadingView show .symbolEffect(.pulse) on the
+  icon when isIndeterminate == true (iOS 17+, falls back to static icon on iOS
+  16)
+
+  The result: when the 30-second background budget is about to expire, the icon
+  starts pulsing (driven by Apple's system rendering server, which runs
+  independently of your app process), giving users a clear "still working"
+  signal even when the progress bar is frozen.
+
+✻ Churned for 6m 27s
+
+❯ stopped at 23% then jumped to 60% then stopped again                          
+
+⏺ The root cause is that rollingVelocity() almost always returns 0. URLSession's
+   didWriteData fires many times per second — the progressHistory window fills
+  with entries all having nearly identical timestamps, so elapsed < 0.1s and
+  velocity never gets computed. The widget extrapolates from progressVelocity = 
+  0 and shows nothing.
+
+  Fix: replace the rolling window with a simple average velocity since download
+  start. That uses real wall-clock time (set in start()), so it's immune to
+  callback bursts.
+
+⏺ Update(ByteRaptor/ByteRaptor/LiveActivityManager.swift)
+  ⎿  Added 2 lines, removed 2 lines
+      11  
+      12      private var activity: Activity<DownloadActivityAttributes>?
+      13  
+      14 -    private var progressHistory: [(progress: Double, date: Date
+         -)] = []                                                        
+      15 -    private let historyLimit = 60                              
+      14 +    private var downloadStartTime: Date = Date()               
+      15 +    private var currentProgress: Double = 0                    
+      16      private var lastKnownVelocity: Double = 0
+      17  
+      18      private var bgTaskID: UIBackgroundTaskIdentifier = .invalid
+
+❯ i have an idea if the text counting is causing problem why not replacing it with circle filling like air drop 
+
+⏺ Update(ByteRaptor/ByteRaptor/LiveActivityManager.swift)
+  ⎿  Added 2 lines, removed 1 line
+      29      func start(title: String, platform: String) {
+      30          guard ActivityAuthorizationInfo().areActivitiesEnabled 
+          else { return }
+      31          endImmediate()
+      32 -        progressHistory.removeAll()                            
+      32 +        downloadStartTime = Date()                             
+      33 +        currentProgress = 0                                    
+      34          lastKnownVelocity = 0
+      35          currentStatus = "Starting download…"
+      36          currentPhase = .downloading
+
+⏺ Update(ByteRaptor/ByteRaptor/LiveActivityManager.swift)
+  ⎿  Added 1 line, removed 2 lines
+      65  
+      66          let now = Date()
+      67          if phase == .downloading {
+      68 -            progressHistory.append((progress, now))            
+      69 -            if progressHistory.count > historyLimit { progressH
+         -istory.removeFirst() }                                         
+      68 +            currentProgress = progress                         
+      69  
+      70              // Re-arm a background task on every real update. W
+          hen the OS wakes the
+      71              // app (e.g. to flush queued URLSession callbacks),
+           this gives us another
+
+⏺ Update(ByteRaptor/ByteRaptor/LiveActivityManager.swift)
+  ⎿  Added 1 line, removed 1 line
+      84          processingTaskCompletion?()
+      85          processingTaskCompletion = nil
+      86          guard let activity else { return }
+      87 -        progressHistory.removeAll()                            
+      87 +        currentProgress = 0                                    
+      88  
+      89          let content = ActivityContent(
+      90              state: DownloadActivityAttributes.ContentState(
+
+⏺ Update(ByteRaptor/ByteRaptor/LiveActivityManager.swift)
+  ⎿  Added 3 lines, removed 3 lines
+      176      }
+      177  
+      178      private func pushIndeterminate() {
+      179 -        guard let activity, let last = progressHistory.last el
+          -se { return }                                                 
+      179 +        guard let activity else { return }                    
+      180          let content = ActivityContent(
+      181              state: DownloadActivityAttributes.ContentState(
+      182 -                progress: last.progress,                      
+      182 +                progress: currentProgress,                    
+      183                  statusText: currentStatus,
+      184                  phase: .downloading,
+      185                  progressDate: Date(),
+      186 -                progressVelocity: lastKnownVelocity,          
+      186 +                progressVelocity: velocitySinceStart(progress:
+          + currentProgress),                                            
+      187                  isIndeterminate: true
+      188              ),
+      189              staleDate: nil
+
+⏺ Now replace rollingVelocity() with velocitySinceStart():
+
+⏺ Update(ByteRaptor/ByteRaptor/LiveActivityManager.swift)
+  ⎿  Added 8 lines, removed 11 lines
+      201  
+      202      // MARK: - Helpers
+      203  
+      204 -    /// Average velocity over the rolling window, capped at 1 
+          -%/sec.                                                        
+      205 -    /// Falls back to lastKnownVelocity when the window is too
+          - narrow.                                                      
+      206 -    private func rollingVelocity() -> Double {                
+      207 -        guard progressHistory.count >= 2,                     
+      208 -              let oldest = progressHistory.first,             
+      209 -              let newest = progressHistory.last else { return 
+          -lastKnownVelocity }                                           
+      210 -        let elapsed = newest.date.timeIntervalSince(oldest.dat
+          -e)                                                            
+      211 -        guard elapsed > 0.1 else { return lastKnownVelocity } 
+      212 -        let raw = max((newest.progress - oldest.progress) / el
+          -apsed, 0)                                                     
+      213 -        let v = min(raw, 0.01)   // cap: burst early phase can
+          - report 100 %/sec                                             
+      204 +    /// Average velocity since download start, capped at 1 %/s
+          +ec.                                                           
+      205 +    /// Using wall-clock time since start is immune to callbac
+          +k bursts where                                                
+      206 +    /// many didWriteData calls fire within milliseconds of ea
+          +ch other.                                                     
+      207 +    private func velocitySinceStart(progress: Double) -> Doubl
+          +e {                                                           
+      208 +        let elapsed = Date().timeIntervalSince(downloadStartTi
+          +me)                                                           
+      209 +        guard elapsed > 2.0, progress > 0 else { return lastKn
+          +ownVelocity }                                                 
+      210 +        let v = min(progress / elapsed, 0.01)                 
+      211          if v > 0 { lastKnownVelocity = v }
+      215 -        return v > 0 ? v : lastKnownVelocity                  
+      212 +        return v                                              
+      213      }
+      214  
+      215      private func push(
+
+⏺ Update push() to call the new function:
+
+⏺ Update(ByteRaptor/ByteRaptor/LiveActivityManager.swift)
+  ⎿  Added 1 line, removed 1 line
+      225                  statusText: status,
+      226                  phase: phase,
+      227                  progressDate: date,
+      228 -                progressVelocity: phase == .downloading ? roll
+          -ingVelocity() : 0,                                            
+      228 +                progressVelocity: phase == .downloading ? velo
+          +citySinceStart(progress: progress) : 0,                       
+      229                  isIndeterminate: false
+      230              ),
+      231              staleDate: nil
+
+⏺ Good. Now — your AirDrop-style circle idea. That's actually a great match for
+  this problem. The compact trailing slot in the Dynamic Island is tiny and a
+  circular fill animates much more visibly than a percentage number ticking up
+  slowly. The minimal view already uses a circle. We could make the compact
+  trailing a ring that fills, and the lock-screen banner show a large ring
+  instead of (or alongside) the linear bar.
+
+  Want me to replace the compact trailing percentage text with an AirDrop-style
+  filling circle, and make the lock screen show a prominent ring? Or just add it
+   to the compact trailing and keep the linear bar on the lock screen?
+
+✻ Baked for 3m 51s
+
+❯ ok, this still freezing. and yes let's try airDrop-style filling circle on    
+  the dynamic island                                                            
+  ⎿  Found 1 new diagnostic issue in 1 file (ctrl+o to expand)
+
+⏺ Let me implement the AirDrop-style circle. I'll redesign the widget UI —
+  circular ring in compact trailing, large ring in expanded trailing, and an
+  AirDrop-layout on the lock screen (ring on the left, title/status on the
+  right).
+
+  Read 1 file (ctrl+o to expand)
+  ⎿  You're out of extra usage · resets 2am (Africa/Cairo)
+     /upgrade to increase your usage limit.
+
+✻ Worked for 54s

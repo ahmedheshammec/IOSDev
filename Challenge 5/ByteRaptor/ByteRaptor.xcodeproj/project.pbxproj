@@ -1,0 +1,786 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		E202E3DA2F93C56800ED8559 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E202E3D92F93C56800ED8559 /* WidgetKit.framework */; };
+		E202E3DC2F93C56800ED8559 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E202E3DB2F93C56800ED8559 /* SwiftUI.framework */; };
+		E202E3ED2F93C56B00ED8559 /* ByteRaptorWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = E202E3D72F93C56800ED8559 /* ByteRaptorWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E202E3EB2F93C56B00ED8559 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E29316072F3F580E00E7E37E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E202E3D62F93C56800ED8559;
+			remoteInfo = ByteRaptorWidgetExtension;
+		};
+		E293161D2F3F581200E7E37E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E29316072F3F580E00E7E37E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E293160E2F3F580E00E7E37E;
+			remoteInfo = ByteRaptor;
+		};
+		E29316272F3F581200E7E37E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E29316072F3F580E00E7E37E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E293160E2F3F580E00E7E37E;
+			remoteInfo = ByteRaptor;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E202E3F22F93C56B00ED8559 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E202E3ED2F93C56B00ED8559 /* ByteRaptorWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		E202E3D72F93C56800ED8559 /* ByteRaptorWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ByteRaptorWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		E202E3D92F93C56800ED8559 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		E202E3DB2F93C56800ED8559 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		E293160F2F3F580E00E7E37E /* ByteRaptor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ByteRaptor.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E293161C2F3F581200E7E37E /* ByteRaptorTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ByteRaptorTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E29316262F3F581200E7E37E /* ByteRaptorUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ByteRaptorUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		E202E3EE2F93C56B00ED8559 /* Exceptions for "ByteRaptorWidget" folder in "ByteRaptorWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = E202E3D62F93C56800ED8559 /* ByteRaptorWidgetExtension */;
+		};
+		E202E3F82F941FCA00ED8559 /* Exceptions for "ByteRaptor" folder in "ByteRaptor" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = E293160E2F3F580E00E7E37E /* ByteRaptor */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		E202E3DD2F93C56800ED8559 /* ByteRaptorWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				E202E3EE2F93C56B00ED8559 /* Exceptions for "ByteRaptorWidget" folder in "ByteRaptorWidgetExtension" target */,
+			);
+			path = ByteRaptorWidget;
+			sourceTree = "<group>";
+		};
+		E29316112F3F580E00E7E37E /* ByteRaptor */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				E202E3F82F941FCA00ED8559 /* Exceptions for "ByteRaptor" folder in "ByteRaptor" target */,
+			);
+			path = ByteRaptor;
+			sourceTree = "<group>";
+		};
+		E293161F2F3F581200E7E37E /* ByteRaptorTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ByteRaptorTests;
+			sourceTree = "<group>";
+		};
+		E29316292F3F581200E7E37E /* ByteRaptorUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = ByteRaptorUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E202E3D42F93C56800ED8559 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E202E3DC2F93C56800ED8559 /* SwiftUI.framework in Frameworks */,
+				E202E3DA2F93C56800ED8559 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E293160C2F3F580E00E7E37E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E29316192F3F581200E7E37E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E29316232F3F581200E7E37E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		E202E3D82F93C56800ED8559 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				E202E3D92F93C56800ED8559 /* WidgetKit.framework */,
+				E202E3DB2F93C56800ED8559 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		E29316062F3F580E00E7E37E = {
+			isa = PBXGroup;
+			children = (
+				E29316112F3F580E00E7E37E /* ByteRaptor */,
+				E293161F2F3F581200E7E37E /* ByteRaptorTests */,
+				E29316292F3F581200E7E37E /* ByteRaptorUITests */,
+				E202E3DD2F93C56800ED8559 /* ByteRaptorWidget */,
+				E202E3D82F93C56800ED8559 /* Frameworks */,
+				E29316102F3F580E00E7E37E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E29316102F3F580E00E7E37E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E293160F2F3F580E00E7E37E /* ByteRaptor.app */,
+				E293161C2F3F581200E7E37E /* ByteRaptorTests.xctest */,
+				E29316262F3F581200E7E37E /* ByteRaptorUITests.xctest */,
+				E202E3D72F93C56800ED8559 /* ByteRaptorWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E202E3D62F93C56800ED8559 /* ByteRaptorWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E202E3EF2F93C56B00ED8559 /* Build configuration list for PBXNativeTarget "ByteRaptorWidgetExtension" */;
+			buildPhases = (
+				E202E3D32F93C56800ED8559 /* Sources */,
+				E202E3D42F93C56800ED8559 /* Frameworks */,
+				E202E3D52F93C56800ED8559 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				E202E3DD2F93C56800ED8559 /* ByteRaptorWidget */,
+			);
+			name = ByteRaptorWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = ByteRaptorWidgetExtension;
+			productReference = E202E3D72F93C56800ED8559 /* ByteRaptorWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		E293160E2F3F580E00E7E37E /* ByteRaptor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E29316302F3F581200E7E37E /* Build configuration list for PBXNativeTarget "ByteRaptor" */;
+			buildPhases = (
+				E293160B2F3F580E00E7E37E /* Sources */,
+				E293160C2F3F580E00E7E37E /* Frameworks */,
+				E293160D2F3F580E00E7E37E /* Resources */,
+				E202E3F22F93C56B00ED8559 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E202E3EC2F93C56B00ED8559 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E29316112F3F580E00E7E37E /* ByteRaptor */,
+			);
+			name = ByteRaptor;
+			packageProductDependencies = (
+			);
+			productName = ByteRaptor;
+			productReference = E293160F2F3F580E00E7E37E /* ByteRaptor.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E293161B2F3F581200E7E37E /* ByteRaptorTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E29316332F3F581200E7E37E /* Build configuration list for PBXNativeTarget "ByteRaptorTests" */;
+			buildPhases = (
+				E29316182F3F581200E7E37E /* Sources */,
+				E29316192F3F581200E7E37E /* Frameworks */,
+				E293161A2F3F581200E7E37E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E293161E2F3F581200E7E37E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E293161F2F3F581200E7E37E /* ByteRaptorTests */,
+			);
+			name = ByteRaptorTests;
+			packageProductDependencies = (
+			);
+			productName = ByteRaptorTests;
+			productReference = E293161C2F3F581200E7E37E /* ByteRaptorTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E29316252F3F581200E7E37E /* ByteRaptorUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E29316362F3F581200E7E37E /* Build configuration list for PBXNativeTarget "ByteRaptorUITests" */;
+			buildPhases = (
+				E29316222F3F581200E7E37E /* Sources */,
+				E29316232F3F581200E7E37E /* Frameworks */,
+				E29316242F3F581200E7E37E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E29316282F3F581200E7E37E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E29316292F3F581200E7E37E /* ByteRaptorUITests */,
+			);
+			name = ByteRaptorUITests;
+			packageProductDependencies = (
+			);
+			productName = ByteRaptorUITests;
+			productReference = E29316262F3F581200E7E37E /* ByteRaptorUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E29316072F3F580E00E7E37E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2610;
+				LastUpgradeCheck = 2610;
+				TargetAttributes = {
+					E202E3D62F93C56800ED8559 = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+					E293160E2F3F580E00E7E37E = {
+						CreatedOnToolsVersion = 26.1.1;
+					};
+					E293161B2F3F581200E7E37E = {
+						CreatedOnToolsVersion = 26.1.1;
+						TestTargetID = E293160E2F3F580E00E7E37E;
+					};
+					E29316252F3F581200E7E37E = {
+						CreatedOnToolsVersion = 26.1.1;
+						TestTargetID = E293160E2F3F580E00E7E37E;
+					};
+				};
+			};
+			buildConfigurationList = E293160A2F3F580E00E7E37E /* Build configuration list for PBXProject "ByteRaptor" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = E29316062F3F580E00E7E37E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E29316102F3F580E00E7E37E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E293160E2F3F580E00E7E37E /* ByteRaptor */,
+				E293161B2F3F581200E7E37E /* ByteRaptorTests */,
+				E29316252F3F581200E7E37E /* ByteRaptorUITests */,
+				E202E3D62F93C56800ED8559 /* ByteRaptorWidgetExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E202E3D52F93C56800ED8559 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E293160D2F3F580E00E7E37E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E293161A2F3F581200E7E37E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E29316242F3F581200E7E37E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E202E3D32F93C56800ED8559 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E293160B2F3F580E00E7E37E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E29316182F3F581200E7E37E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E29316222F3F581200E7E37E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E202E3EC2F93C56B00ED8559 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E202E3D62F93C56800ED8559 /* ByteRaptorWidgetExtension */;
+			targetProxy = E202E3EB2F93C56B00ED8559 /* PBXContainerItemProxy */;
+		};
+		E293161E2F3F581200E7E37E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E293160E2F3F580E00E7E37E /* ByteRaptor */;
+			targetProxy = E293161D2F3F581200E7E37E /* PBXContainerItemProxy */;
+		};
+		E29316282F3F581200E7E37E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E293160E2F3F580E00E7E37E /* ByteRaptor */;
+			targetProxy = E29316272F3F581200E7E37E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		E202E3F02F93C56B00ED8559 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4SGBM97Z6A;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ByteRaptorWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ByteRaptorWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ahmed.ByteRaptor.ByteRaptorWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E202E3F12F93C56B00ED8559 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4SGBM97Z6A;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ByteRaptorWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ByteRaptorWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ahmed.ByteRaptor.ByteRaptorWidget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E293162E2F3F581200E7E37E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 4SGBM97Z6A;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E293162F2F3F581200E7E37E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 4SGBM97Z6A;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E29316312F3F581200E7E37E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4SGBM97Z6A;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ByteRaptor/Info.plist;
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "ByteRaptor needs access to save downloaded videos and photos to your library.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ahmed.ByteRaptor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E29316322F3F581200E7E37E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4SGBM97Z6A;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = ByteRaptor/Info.plist;
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "ByteRaptor needs access to save downloaded videos and photos to your library.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ahmed.ByteRaptor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E29316342F3F581200E7E37E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4SGBM97Z6A;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ahmed.ByteRaptorTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ByteRaptor.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ByteRaptor";
+			};
+			name = Debug;
+		};
+		E29316352F3F581200E7E37E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4SGBM97Z6A;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.1;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ahmed.ByteRaptorTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ByteRaptor.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ByteRaptor";
+			};
+			name = Release;
+		};
+		E29316372F3F581200E7E37E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4SGBM97Z6A;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ahmed.ByteRaptorUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ByteRaptor;
+			};
+			name = Debug;
+		};
+		E29316382F3F581200E7E37E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 4SGBM97Z6A;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ahmed.ByteRaptorUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = ByteRaptor;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		E202E3EF2F93C56B00ED8559 /* Build configuration list for PBXNativeTarget "ByteRaptorWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E202E3F02F93C56B00ED8559 /* Debug */,
+				E202E3F12F93C56B00ED8559 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E293160A2F3F580E00E7E37E /* Build configuration list for PBXProject "ByteRaptor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E293162E2F3F581200E7E37E /* Debug */,
+				E293162F2F3F581200E7E37E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E29316302F3F581200E7E37E /* Build configuration list for PBXNativeTarget "ByteRaptor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E29316312F3F581200E7E37E /* Debug */,
+				E29316322F3F581200E7E37E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E29316332F3F581200E7E37E /* Build configuration list for PBXNativeTarget "ByteRaptorTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E29316342F3F581200E7E37E /* Debug */,
+				E29316352F3F581200E7E37E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E29316362F3F581200E7E37E /* Build configuration list for PBXNativeTarget "ByteRaptorUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E29316372F3F581200E7E37E /* Debug */,
+				E29316382F3F581200E7E37E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E29316072F3F580E00E7E37E /* Project object */;
+}

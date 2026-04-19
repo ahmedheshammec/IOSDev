@@ -1,0 +1,840 @@
+<html lang=en><head>
+    <meta charset=utf-8>
+    <meta name=viewport content="width=device-width, initial-scale=1.0">
+    <meta http-equiv=X-UA-Compatible content="ie=edge">
+    <title>10 Claude Code Commands That Cut My Dev Time 60%: A Practical Guide | by Reza Rezvani - Freedium</title>
+    
+    <meta name=description content="Custom slash commands, subagents, and automation workflows that transformed my team&amp;#39s...">
+    <meta name=keywords content="medium, paywall, medium.com, paywall breakthrough">
+
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+    <!--<script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio"></script>-->
+
+    <script src="/tailwindcssv3-freedium-hotfix.js"></script>
+
+    <link href="https://glyph.medium.com/css/unbound.css" rel=stylesheet>
+    <link rel=apple-touch-icon sizes=180x180 href="/apple-touch-icon.png">
+    <link rel=icon type="image/png" sizes=32x32 href="/favicon-32x32.png">
+    <link rel=icon type="image/png" sizes=16x16 href="/favicon-16x16.png">
+    <link rel=manifest href="/site.webmanifest">
+    <link rel=mask-icon href="/safari-pinned-tab.svg" color=#00aba9>
+    <meta name=msapplication-TileColor content=#00aba9>
+    <meta name=theme-color content=#ffffff>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
+    <link rel="stylesheet" href="./style.css">
+    <!-- <script src="https://cdn.jsdelivr.net/npm/vanilla-lazyload@17.8.4/dist/lazyload.min.js"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/lightense-images@1.0.17/dist/lightense.min.js"></script>
+
+    <script>
+        window._resizeIframe = function (obj) {
+            const logMessage = `Received _resizeIframe call: iframe=${obj.iframe ? obj.iframe.id : 'unknown'}, height=${obj.height}`;
+            if (obj.iframe) {
+                obj.iframe.height = obj.height;
+            }
+            console.log(obj.iframe)
+            console.log(logMessage);
+        };
+    </script>
+
+    <script>
+        window.addEventListener('message', function (event) {
+            console.log('Event data:', JSON.stringify(event.data))
+            if (typeof event.data === 'string') {
+                let parsedData = JSON.parse(event.data);
+                console.log('Event data type:', typeof parsedData)
+                if (parsedData && parsedData.method === 'iframe.resize' && parsedData.context === 'iframe.resize') {
+                    console.log('Resizing iframe - Source:', parsedData.src, 'Height:', parsedData.height, 'Method:', parsedData.method)
+                    const iframes = document.querySelectorAll('iframe');
+                    for (let iframe of iframes) {
+                        if (iframe.src === parsedData.src) {
+                            console.log('Setting iframe height to:', parsedData.height)
+                            console.log(iframe)
+                            iframe.height = parsedData.height;
+                            break;
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+    <style>
+        .responsive-object {
+            position: relative;
+            height: 0;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .responsive-object iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="bg-white dark:bg-gray-800"><div class="fixed bottom-4 left-4 hidden" style="z-index: 999999;">
+    <button id=openProblemModal class="m-1.5 flex items-center bg-red-500 text-white py-2 px-4 rounded-full shadow-lg hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <svg xmlns="http://www.w3.org/2000/svg" height=1em viewBox="0 0 512 512">
+            <!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. -->
+            <style>
+                svg {
+                    fill: #ffffff
+                }
+            </style>
+            <path d="M256 32c14.2 0 27.3 7.5 34.5 19.8l216 368c7.3 12.4 7.3 27.7 .2 40.1S486.3 480 472 480H40c-14.3 0-27.6-7.7-34.7-20.1s-7-27.8 .2-40.1l216-368C228.7 39.5 241.8 32 256 32zm0 128c-13.3 0-24 10.7-24 24V296c0 13.3 10.7 24 24 24s24-10.7 24-24V184c0-13.3-10.7-24-24-24zm32 224a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"></path>
+        </svg>
+    </button>
+    <button id=darkModeToggle class="m-1.5 flex items-center bg-blue-500 text-white py-2 px-4 rounded-full shadow-lg hover:bg-blue-600 focus:outline-none">
+        <svg id=darkIcon xmlns="http://www.w3.org/2000/svg" height=1em viewBox="0 0 384 512">
+            <!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. -->
+            <path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"></path>
+        </svg>
+        <!-- SVG icon for light mode (e.g., a sun) -->
+        <svg class=hidden id=lightIcon xmlns="http://www.w3.org/2000/svg" height=1em viewBox="0 0 512 512">
+            <!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. -->
+            <path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"></path>
+        </svg>
+    </button>
+</div>
+
+
+<div class="storage-notification-container fixed top-5 right-5 p-2 max-h-[95vh] overflow-y-auto hidden" style="z-index: 999999;">
+    <div class="p-4 text-center bg-white border border-gray-300 rounded-md shadow-sm dark:bg-gray-800">
+        <p class="pb-2 text-xl text-black dark:text-white font-semibold">Milestone: 20GB Reached</p>
+        <p class="pb-3 text-black dark:text-white">
+            We’ve reached 20GB of stored data — thank you for helping us grow!
+        </p>
+        <div class="mt-4 space-x-2">
+            <a href="https://patreon.com/Freedium" rel=noreferrer target=_blank title=Patreon>
+                <button class="px-3 py-2 font-semibold text-white bg-red-500 rounded hover:bg-red-600 transition-colors">
+                    Patreon
+                </button>
+            </a>
+            <a href="https://ko-fi.com/zhymabekroman" rel=noreferrer target=_blank title=Ko-fi>
+                <button class="px-3 py-2 font-semibold text-white bg-blue-500 rounded hover:bg-blue-600 transition-colors">
+                    Ko-fi
+                </button>
+            </a>
+            <a href="https://liberapay.com/ZhymabekRoman/" rel=noreferrer target=_blank title=Liberapay>
+                <button class="px-3 py-2 font-semibold text-white bg-yellow-500 rounded hover:bg-yellow-600 transition-colors">
+                    Liberapay
+                </button>
+            </a>
+        </div>
+        <div class=mt-3>
+            <button class="px-4 py-2 font-semibold text-white bg-gray-600 rounded hover:bg-gray-700 transition-colors storage-close-button">
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+<nav id=header class="fixed top-0 w-full bg-white shadow z-9 dark:bg-gray-800 dark:text-white" style="z-index: 999990;">
+    
+    <div id=progress class="top-0 z-20 h-1" style="background:linear-gradient(to right, #4dc0b5 var(--scroll), transparent 0)"></div>
+    <div class="flex flex-wrap items-center justify-between w-full py-3 mx-auto mt-0 md:max-w-4xl">
+        <div class=pl-4>
+            <a class="text-base text-xl font-extrabold text-green-500 no-underline hover:no-underline" href="/" onclick=navigateToOrigin()>Freedium</a>
+        </div>
+        <div class="block pr-4 lg:hidden">
+            <button id=nav-toggle class="flex items-center px-3 py-2 text-gray-500 border border-gray-600 rounded appearance-none dark:text-white hover:text-gray-900 dark:hover:text-white hover:border-green-500 focus:outline-none">
+                <svg class="w-3 h-3 fill-current" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                    <title>Menu</title>
+                    <path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="flex-grow hidden w-full mt-2 bg-white lg:flex lg:items-center lg:w-auto lg:block lg:mt-0 dark:bg-gray-800" id=nav-content>
+            <ul class="items-center justify-end flex-1 list-reset lg:flex">
+                <li class=mr-3>
+                    <a class="inline-block text-gray-600 no-underline dark:text-white hover:text-gray-900 dark:hover:text-white hover:text-underline" href="https://ko-fi.com/zhymabekroman" target=_blank>ko-fi</a>
+                </li>
+                <!-- <li class="mr-3">
+                    <a class="inline-block text-gray-600 no-underline dark:text-white hover:text-gray-900 dark:hover:text-white hover:text-underline"
+                        href="https://codeberg.org/Freedium-cfd/web" target="_blank">source code</a>
+                </li>
+                <li class="mr-3">
+                    <a class="inline-block text-gray-600 no-underline dark:text-white hover:text-gray-900 dark:hover:text-white hover:text-underline"
+                        href="https://romans-status-page.vercel.app/status/freedium" target="_blank">status page</a>
+                </li> -->
+                <li class=mr-3>
+                    <a class="inline-block text-gray-600 no-underline dark:text-white hover:text-gray-900 dark:hover:text-white hover:text-underline" href="https://liberapay.com/ZhymabekRoman/" target=_blank rel=noreferrer>librepay</a>
+                </li>
+                <li class=mr-3>
+                    <a class="inline-block text-gray-600 no-underline dark:text-white hover:text-gray-900 dark:hover:text-white hover:text-underline" href="https://patreon.com/Freedium" target=_blank rel=noreferrer>patreon</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container w-full pt-20 mx-auto text-gray-900 break-words bg-white md:max-w-3xl dark:text-gray-200 dark:bg-gray-800">
+    <div class="w-full px-4 text-xl leading-normal text-gray-800 md:px-6 dark:text-gray-100" style=font-family:Georgia,serif;>
+        
+        <div class=font-sans>
+            <p class="pb-3 text-base font-bold text-green-500 md:text-sm">
+                <a href="https://alirezarezvani.medium.com/10-claude-code-commands-that-cut-my-dev-time-60-a-practical-guide-60036faed17f#bypass" class="text-sm font-bold text-green-500 no-underline md:text-sm hover:underline ">&lt; Go to the original</a>
+            </p>
+            
+                <img alt="Preview image" style="max-height: 65vh;
+                            width: auto;
+                            margin: auto" loading=eager referrerpolicy=no-referrer role=presentation src="https://miro.medium.com/v2/resize:fit:700/1*miIEfGtOsp519QLZjF4P5w.png">
+            
+            <h1 class="pt-6 pb-2 font-sans text-3xl font-bold text-gray-900 break-normal dark:text-gray-100 md:text-4xl">10 Claude Code Commands That Cut My Dev Time 60%: A Practical Guide</h1>
+            <h2 class="pt-1 font-sans font-medium text-gray-600 break-normal dark:text-gray-200 text-1xl md:text-1xl">Custom slash commands, subagents, and automation workflows that transformed my team's productivity — with copy-paste templates you can use</h2>
+        </div>
+        <div class="m-2 mt-5 bg-gray-100 border border-gray-300 dark:bg-gray-600">
+            <div class="flex items-center p-4 space-x-4">
+                <div class=flex-shrink-0>
+                    <a href="https://medium.com/@alirezarezvani" target=_blank title="As CTO of a Berlin AI MedTech startup, I tackle daily challenges in healthcare tech. With 2 decades in tech, I drive innovations in human motion analysis." class="relative block">
+                        <img src="https://miro.medium.com/v2/resize:fill:88:88/1*jDxVaEgUePd76Bw8xJrr2g.png" alt="Reza Rezvani" loading=eager referrerpolicy=no-referrer class="rounded-full h-11 w-11 no-lightense">
+                        <div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-white rounded-full"></div>
+                    </a>
+                </div>
+                <div class=flex-grow>
+                    <a href="https://medium.com/@alirezarezvani" target=_blank title="As CTO of a Berlin AI MedTech startup, I tackle daily challenges in healthcare tech. With 2 decades in tech, I drive innovations in human motion analysis." class="block font-semibold text-gray-900 dark:text-white">Reza Rezvani</a>
+                    <button class="px-3 py-1 mt-1 text-sm text-white bg-green-500 rounded-lg dark:bg-green-700">
+                        <a href="https://medium.com/@alirezarezvani" target=_blank title="As CTO of a Berlin AI MedTech startup, I tackle daily challenges in healthcare tech. With 2 decades in tech, I drive innovations in human motion analysis." class="block text-sm text-white">Follow</a>
+                    </button>
+                </div>
+            </div>
+            <div class="px-4 pb-2">
+                <div class="flex flex-wrap items-center space-x-2 text-sm text-gray-500 dark:text-white">
+                    
+                    <span class="text-gray-500 dark:text-white">~15 min read</span>
+                    <span class=md:inline>·</span>
+                    <span class="text-gray-500 dark:text-white">November 20, 2025 (Updated: November 20, 2025)</span>
+                    <span class=md:inline>·</span>
+                    <span class="text-yellow-500 dark:text-yellow-400">Free: No</span>
+                </div>
+            </div>
+        </div>
+        <div class="mt-8 main-content">
+            <p class="leading-8 mt-3">Last month, I watched our team burn 93 hours debugging a feature that should've taken 40. Three devs, endless context switching, constant <em>"where's that file?"</em> questions — and a sprint that shipped two weeks late.<p class="leading-8 mt-7"><strong>That's when I realized: </strong>Claude Code wasn't our problem. <strong>How we used it was.</strong><div class=mt-7><img loading=eager alt="Most Powerfull Claude Code Commands Open Source Library" class="pt-5 m-auto" role=presentation referrerpolicy=no-referrer src="https://miro.medium.com/v2/resize:fit:700/1*miIEfGtOsp519QLZjF4P5w.png"></div><figcaption class="mt-3 text-sm text-center text-gray-500 dark:text-gray-200"><a style="text-decoration: underline;" rel="" title="" href="https://github.com/alirezarezvani/claude-code-tresor/tree/main/commands" target=_blank>Claude Code Commands Open Source Library on GitHub</a></figcaption><p class="leading-8 mt-7">Most developers treat <a style="text-decoration: underline;" rel="" title="" href="https://www.claude.com/product/claude-code" target=_blank>Claude Code</a> like a fancy autocomplete. They type requests, copy code, rinse, repeat. But the teams shipping 2–3x faster? They're running systematic workflows through custom commands that handle everything from architecture planning to deployment validation.<p class="leading-8 mt-7">Here's what changed for us: <strong>+62% fewer bugs in production, -58% time on code reviews, 0 merge conflicts last sprint.</strong> Not because we worked harder — because we stopped doing the same manual tasks 50 times a day.</p>
+<div class="items-center p-2 overflow-hidden border border-gray-300 mt-7">
+    <a rel="noopener follow" href="https://alirezarezvani.medium.com/claude-code-v2-0-44-your-complete-guide-to-native-multi-agent-features-that-actually-work-207be12ed173" target=_blank>
+        <div class="flex flex-row justify-between p-2 overflow-hidden">
+            <div class="flex flex-col justify-center p-2">
+                <h2 class="text-base font-bold text-black dark:text-gray-100">Claude Code v2.0.44 — Your Complete Guide to Native Multi-Agent Features That Actually Work</h2>
+                <div class="block mt-2">
+                    <h3 class="text-sm text-grey-darker">Claude Code 2.0.41–2.0.44: From Hooks to Skills to Permission Modes (Everything You Need)</h3>
+                </div>
+                <div class=mt-5>
+                    <p class="text-xs text-grey-darker">medium.com</p>
+                </div>
+            </div>
+            <div class="relative flex h-40 flew-row w-60">
+                <div class="absolute inset-0 bg-center bg-cover" style="background-image: url('https://miro.medium.com/v2/resize:fit:320/1*upXXlNj3gwObdikfI8byMQ.png'); background-repeat: no-repeat;" referrerpolicy=no-referrer></div>
+            </div>
+        </div>
+    </a>
+</div><h3 id=ca46 class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">The Hidden Cost of Manual Development Workflows</h3><p class="leading-8 mt-3">Before custom commands, our typical feature development looked like this:<p class="leading-8 mt-7"><strong>Monday morning:</strong> Junior dev asks <em>"How do we structure auth?"</em> Senior dev spends 45 minutes explaining. Repeat for 3 other features.<p class="leading-8 mt-7"><strong>Tuesday:</strong> Code review reveals 17 inconsistencies. Back to the drawing board.<p class="leading-8 mt-7"><strong>Wednesday:</strong> Merge conflict hell. Someone forgot to pull latest changes.<p class="leading-8 mt-7"><strong>Thursday:</strong> <em>"Wait, did anyone write tests?" Nope.</em><p class="leading-8 mt-7"><strong>Friday:</strong> Emergency fix for security issue that should've been caught by pre-commit checks.<p class="leading-8 mt-7"><strong>Sound familiar?</strong> According to Atlassian's 2025 Developer Experience Report, developers lose 23–42% of their time to context switching and knowledge silos. That's <strong>2–4 hours every single day</strong>.<p class="leading-8 mt-7">For a team of 5 developers at $75/hour, that's <strong>$47,000 per quarter</strong> in lost productivity. And that doesn't count the cost of bugs, delayed features, or burned-out team members.</p>
+<div class="items-center p-2 overflow-hidden border border-gray-300 mt-7">
+    <a rel="noopener follow" href="https://www.atlassian.com/teams/software-development/state-of-developer-experience-2025" target=_blank>
+        <div class="flex flex-row justify-between p-2 overflow-hidden">
+            <div class="flex flex-col justify-center p-2">
+                <h2 class="text-base font-bold text-black dark:text-gray-100">State of Developer Experience Report 2025 | Atlassian</h2>
+                <div class="block mt-2">
+                    <h3 class="text-sm text-grey-darker">Discover how AI is reshaping the developer experience in Atlassian's State of Developer report 2025 - trends…</h3>
+                </div>
+                <div class=mt-5>
+                    <p class="text-xs text-grey-darker">atlassian.com</p>
+                </div>
+            </div>
+            <div class="relative flex h-40 flew-row w-60">
+                <div class="absolute inset-0 bg-center bg-cover" style="background-image: url('https://miro.medium.com/v2/resize:fit:320/'); background-repeat: no-repeat;" referrerpolicy=no-referrer></div>
+            </div>
+        </div>
+    </a>
+</div><h3 id=b690 class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">Why Custom Commands Are the Unlock</h3><p class="leading-8 mt-3">Think of <a style="text-decoration: underline;" rel="" title="" href="https://code.claude.com/docs/en/slash-commands" target=_blank>Claude Code custom commands</a> like keyboard shortcuts — but for entire workflows. Instead of explaining the same architecture pattern five times, you encode it once. Instead of manually checking security on every PR, you automate it.<p class="leading-8 mt-7"><strong>The result?</strong> <em><strong>Repeatable, consistent, scalable development workflows that get better every time you use them.</strong></em><p class="leading-8 mt-7"><strong>Here are the 10 commands that transformed how my team ships code:</strong><h3 id=1946 class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">Command 1: <code class="p-1.5 bg-gray-300 dark:bg-gray-600">/analyze-issue</code> - Instant Implementation Specifications</h3><p class="leading-8 mt-3"><strong>What It Does:</strong> Fetches a <a style="text-decoration: underline;" rel="" title="" href="https://github.com/features/issues" target=_blank>GitHub issue</a>, extracts requirements, and generates a complete implementation spec with tasks, test cases, and edge cases.<p class="leading-8 mt-7"><strong>Time Saved:</strong> Planning phase drops from 90 minutes to 15 minutes <em>(83% reduction)</em><p class="leading-8 mt-7"><strong>Why It Matters:</strong> Most bugs come from misunderstood requirements. This command forces comprehensive planning before a single line of code is written.<p class="leading-8 mt-7"><strong>Copy-Paste Template:</strong><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-markdown">---
+description: Generate implementation spec from GitHub issue
+argument-hint: &lt;issue-number&gt;
+---
+# Analyze Issue #$ARGUMENTS
+
+1. Fetch issue: `gh issue view $ARGUMENTS`
+2. **Requirements Analysis**
+   - Extract user story and acceptance criteria
+   - List functional requirements
+   - Note non-functional requirements (performance, security)
+3. **Technical Specification**
+   - Files to modify/create
+   - API contracts (request/response schemas)
+   - Database schema changes
+   - External dependencies
+4. **Implementation Plan**
+   - Break into 5-7 sub-tasks with complexity estimates (1-5 scale)
+   - Identify risks and implementation order
+5. **Test Strategy**
+   - Unit tests, integration tests, E2E scenarios
+   - Edge cases to cover
+6. **Definition of Done**
+   - Functionality checklist, test coverage requirements
+   - Documentation updates, performance benchmarks
+Create `specs/issue-$ARGUMENTS-spec.md` with complete analysis.</code></pre><p class="leading-8 mt-7"><strong>Real Impact:</strong> Last sprint, this command caught 12 edge cases in planning that would've become production bugs. One of those edge cases involved payment processing — catching it early saved us a potential $xK in refunds and customer trust issues.<h3 id=d85d class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">Command 2: <code class="p-1.5 bg-gray-300 dark:bg-gray-600">/feature-scaffold</code> - Zero-Config Project Structure</h3><p class="leading-8 mt-3"><strong>What It Does:</strong> Generates complete feature folder structure with boilerplate components, tests, types, and documentation following your team's conventions.<p class="leading-8 mt-7"><strong>Time Saved:</strong> Setup time drops from 35 minutes to 2 minutes <em>(94% reduction)</em><p class="leading-8 mt-7"><strong>Why It Matters:</strong> Consistency is everything. When every feature follows the same structure, code reviews are faster, onboarding is smoother, and bugs hide less effectively.<p class="leading-8 mt-7"><strong>Copy-Paste Template:</strong><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-markdown">---
+description: Generate feature scaffold with tests, types, and docs
+argument-hint: &lt;feature-name&gt;
+---
+# Scaffold Feature: $ARGUMENTS
+
+1. Create feature directory: `src/features/$ARGUMENTS/`
+2. **Generate Core Files:**
+
+$ARGUMENTS.tsx 
+# Main component $ARGUMENTS.test.tsx 
+# Unit tests $ARGUMENTS.types.ts 
+# TypeScript interfaces $ARGUMENTS.styles.ts 
+# Styled components index.ts 
+# Barrel export
+
+3. **Component Template:**
+- Props interface with JSDoc
+- Error boundary wrapper
+- Loading and error states
+- Accessibility attributes
+
+4. **Test Template:**
+- Render test
+- User interaction tests
+- Error state tests
+- Accessibility tests (axe-core)
+5. **Documentation:**
+- Create `$ARGUMENTS/README.md` with:
+  - Feature overview
+  - Props documentation
+  - Usage examples
+  - Known limitations
+6. **Git Integration:**
+- Stage all files: `git add src/features/$ARGUMENTS/`
+- Create feature branch: `git checkout -b feature/$ARGUMENTS`</code></pre><p class="leading-8 mt-7"><strong>Team Impact:</strong> Since implementing this command, our code review time dropped 41%. Reviewers spend less time checking structure and more time evaluating logic. New team members contribute production code on day 3 instead of week 3.<h3 id=3102 class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">Command 3: <code class="p-1.5 bg-gray-300 dark:bg-gray-600">/session-start</code> - Context-Aware Task Tracking</h3><p class="leading-8 mt-3"><strong>What It Does:</strong> Initializes a development session with task tracking, auto-commits at milestones, and generates handoff documentation for asynchronous teams.<p class="leading-8 mt-7"><strong>Time Saved:</strong> Eliminates 20 minutes of daily status updates and context-switching overhead<p class="leading-8 mt-7"><strong>Why It Matters:</strong> Remote teams across timezones need perfect handoffs. This command creates a detailed paper trail that makes async collaboration actually work.<p class="leading-8 mt-7"><strong>Copy-Paste Template:</strong><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-yaml">---
+description: Start tracked development session with auto-documentation
+argument-hint: &lt;task-description&gt;
+---
+# Start Session: $ARGUMENTS
+
+1. **Session Initialization:**
+   - Create session log: `.sessions/session-$(date +%Y%m%d-%H%M%S).md`
+   - Log start time and task description
+2. **Context Capture:**
+   - Current branch: `git branch --show-current`
+   - Recent commits: `git log -3 --oneline`
+   - Open files in editor workspace
+   - Relevant documentation links
+3. **Task Breakdown:**
+   - Break $ARGUMENTS into 3-5 concrete subtasks
+   - Estimate each subtask (S/M/L complexity)
+   - Identify dependencies and blockers
+4. **Checkpoint System:**
+   - Auto-commit every 30 minutes with: `git add -A &amp;&amp; git commit -m "checkpoint: [progress-description]"`
+   - Log decisions and discoveries in session file
+5. **Handoff Template:**
+   ```markdown
+   ## Progress Summary
+   [Completed tasks]
+   
+   ## Current State
+   [What's working, what's blocked]
+   
+   ## Next Steps
+   1. [Immediate priority]
+   2. [Secondary task]
+   3. [Future consideration]
+   
+   ## Questions for Team
+   - [Specific question 1]
+   - [Specific question 2]
+
+**Remote Team Win:** Our distributed team (Berlin, SF, Tokyo) ships features without timezone delays. When Berlin signs off, SF picks up with zero onboarding time. Before this command, handoffs took 30-45 minutes. Now? 5 minutes to read the session log and continue.
+---
+## **Command 4: `/security-scan` - Proactive Vulnerability Detection**
+**What It Does:** Runs comprehensive security audit on recent changes, checking for common vulnerabilities, exposed secrets, and security misconfigurations.
+**Time Saved:** Security review drops from 60 minutes to 8 minutes (87% reduction)
+**Why It Matters:** According to Apiiro's 2024 research, AI-generated code introduces 322% more privilege escalation paths and 153% more design flaws than human-written code. You need automated guardrails.
+**Copy-Paste Template:**
+```markdown
+---
+description: Comprehensive security audit of recent changes
+---
+# Security Scan
+1. **Secret Detection:**
+   ```bash
+   git diff --cached | grep -E '(api_key|password|secret|token|aws_access)' || echo "✓ No secrets detected"</code></pre><ol class="pl-8 mt-2 list-decimal"><li class=mt-3><strong>Dependency Vulnerabilities:</strong></ol><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-lua">npm audit --audit-level=moderate</code></pre><p class="leading-8 mt-7"><strong>2. Code Security Patterns:</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Check for SQL injection vulnerabilities<li class=mt-3>Validate input sanitization<li class=mt-3>Review authentication/authorization logic<li class=mt-3>Scan for XSS vulnerabilities<li class=mt-3>Check CORS configurations</ul><p class="leading-8 mt-7"><strong>3. Configuration Review:</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Environment variables properly scoped<li class=mt-3>No hardcoded credentials<li class=mt-3>Secure defaults enforced<li class=mt-3>Rate limiting implemented</ul><p class="leading-8 mt-7"><strong>4. Generate Report:</strong> Create <code class="p-1.5 bg-gray-300 dark:bg-gray-600">security-scan-$(date +%Y%m%d).md</code> with:<ul class="pl-8 mt-2 list-disc"><li class=mt-3>Passed checks<li class=mt-3>Warnings <em>(with remediation)</em><li class=mt-3>Critical issues <em>(block merge)</em><li class=mt-3>Security checklist for manual review</ul><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-yaml">**Production Save:** This command caught a hardcoded API key in a PR last month—before it hit production. That one catch prevented a potential data breach affecting 14,000 users. The key had been accidentally committed in an AI-generated configuration file.
+
+---
+## **Command 5: `/deploy-check` - Pre-Deployment Validation**
+**What It Does:** Runs comprehensive pre-deployment checks including tests, builds, database migrations, and deployment readiness scoring.
+**Time Saved:** Pre-deployment validation drops from 45 minutes to 12 minutes (73% reduction)
+**Why It Matters:** 80% of production incidents come from deployment issues. Catching problems before deployment is 10x cheaper than fixing them in production.
+**Copy-Paste Template:**
+```markdown
+---
+description: Comprehensive pre-deployment validation and readiness check
+---
+# Deploy Check
+1. **Test Suite:**
+   ```bash
+   npm run test:unit    # Unit tests must pass
+   npm run test:int     # Integration tests must pass
+   npm run test:e2e     # E2E critical paths must pass</code></pre><ol class="pl-8 mt-2 list-decimal"><li class=mt-3><strong>Build Verification:</strong></ol><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-bash">npm run build        
+# Production build must succeed npm run lint
+# Linting must pass npm run type-check
+# TypeScript errors = 0</code></pre><p class="leading-8 mt-7"><strong>2. Database Migration Check:</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Verify migrations are idempotent<li class=mt-3>Check for data loss risks<li class=mt-3>Validate rollback procedures<li class=mt-3>Review migration performance impact</ul><p class="leading-8 mt-7"><strong>3. Configuration Validation:</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>All required env vars present<li class=mt-3>No localhost URLs in production config<li class=mt-3>Feature flags correctly set<li class=mt-3>Third-party API endpoints verified</ul><p class="leading-8 mt-7"><strong>4. Performance Baseline:</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Bundle size within limits (&lt;500KB main bundle)<li class=mt-3>No blocking third-party scripts<li class=mt-3>Critical CSS inline<li class=mt-3>Images optimized</ul><p class="leading-8 mt-7"><strong>5. Deployment Readiness Score:</strong><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-yaml">Tests: [100%] Build: [✓] Security: [✓] Performance: [98%] Config: [✓]  Overall: 🟢 READY FOR DEPLOYMENT</code></pre><p class="leading-8 mt-7"><strong>6. Generate Deployment Checklist:</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>[ ] Database backup confirmed<li class=mt-3>[ ] Rollback plan documented<li class=mt-3>[ ] Monitoring alerts configured<li class=mt-3>[ ] Team notified of deployment window</ul><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-yaml">**Incident Prevention:** Since implementing this command, our production incidents dropped from 2-3 per month to 1 every 3 months. The last incident (minor CSS issue) was caught by the command but we deployed anyway due to tight deadline—our own fault, not the tool's.
+---
+## **Command 6: `/create-pr` - Intelligent Pull Request Generation**
+**What It Does:** Creates PR with auto-generated description, relevant reviewers, test coverage summary, and deployment notes.
+**Time Saved:** PR creation drops from 15 minutes to 3 minutes (80% reduction)
+**Why It Matters:** Well-documented PRs get reviewed 3x faster. This command ensures every PR has the context reviewers need.
+**Copy-Paste Template:**
+```markdown
+---
+description: Create PR with comprehensive description and context
+argument-hint: &lt;pr-title&gt;
+---
+# Create PR: $ARGUMENTS
+1. **Analyze Changes:**
+   ```bash
+   git diff $(git merge-base HEAD main)..HEAD
+</code></pre><p class="leading-8 mt-7"><strong>7. Generate PR Description:</strong><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-less">## What Changed - [Bullet points of key changes]  ## Why This Change - [Business context and motivation]  ## How to Test 1. [Step-by-step testing instructions] 2. [Expected outcomes]  ## Screenshots/Videos [If UI changes]  ## Test Coverage - Unit tests: [X files, Y assertions] - Integration tests: [X scenarios] - E2E tests: [X critical paths]  ## Deployment Notes - Database migrations: [Yes/No, details] - Feature flags: [Required flags] - Dependencies: [New packages added] - Breaking changes: [Yes/No, migration guide]  ## Rollback Plan [How to revert if issues arise]</code></pre><p class="leading-8 mt-7"><strong>8. Suggest Reviewers:</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Analyze changed files<li class=mt-3>Find team members with expertise in those areas: <code class="p-1.5 bg-gray-300 dark:bg-gray-600">git log --format='%an' &lt;file&gt; | sort | uniq -c | sort -nr | head -3</code><li class=mt-3>Assign appropriate reviewers</ul><p class="leading-8 mt-7"><strong>9. Create PR:</strong><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-scss">gh pr create --title "$ARGUMENTS" --body-file pr-description.md --reviewer [suggested-reviewers]</code></pre><p class="leading-8 mt-7"><strong>10. Link Related Issues:</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Scan commit messages for issue references<li class=mt-3>Auto-link to Jira/Linear/GitHub issues</ul><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-yaml">**Code Review Velocity:** Before this command, PRs sat for an average of 2.3 days before first review. After? 6 hours. The comprehensive context means reviewers can jump in immediately instead of asking clarifying questions.
+
+---
+## **Command 7: `/handover` - Async Team Documentation**
+**What It Does:** Generates comprehensive handover document with progress summary, decisions made, blockers, and next steps for the next person.
+**Time Saved:** Eliminates 20-30 minutes of status meetings per handoff
+**Why It Matters:** Async teams need perfect documentation. This command ensures no context is lost between shifts.
+**Copy-Paste Template:**
+```markdown
+---
+description: Generate comprehensive handover document for async collaboration
+---
+# Create Handover
+1. **Progress Summary:**
+   - Tasks completed this session
+   - Current implementation state
+   - What's working, what's blocked
+2. **Technical Context:**
+   ```bash
+   # Current branch
+   git branch --show-current
+   
+   # Recent commits
+   git log -5 --oneline
+   
+   # Modified files
+   git status</code></pre><p class="leading-8 mt-7"><strong>11. Decisions Made:</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Technical choices and reasoning<li class=mt-3>Trade-offs considered<li class=mt-3>Alternatives rejected (and why)</ul><p class="leading-8 mt-7"><strong>12. Active Blockers:</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>External dependencies waiting on<li class=mt-3>Unresolved technical questions<li class=mt-3>Resource needs</ul><p class="leading-8 mt-7"><strong>Next Steps:</strong><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-css">## Immediate Priority 1. [Specific task with acceptance criteria]  ## Secondary Tasks 2. [Next logical step] 3. [Future consideration]  ## Questions for Team - [Specific question requiring input] - [Decision point needing stakeholder input]</code></pre><ol class="pl-8 mt-2 list-decimal"><li class=mt-3><strong>References:</strong></ol><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Relevant documentation links<li class=mt-3>Related PRs/issues<li class=mt-3>Design docs or specs</ul><p class="leading-8 mt-7"><strong>2. Save Document:</strong> Create <code class="p-1.5 bg-gray-300 dark:bg-gray-600">handovers/handover-$(date +%Y%m%d-%H%M%S).md</code><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-yaml">**Distributed Team Win:** Our handovers are so good that team members in different timezones can pick up work with zero synchronous communication. Last month, a feature passed through 3 continents (Berlin → SF → Tokyo) in 48 hours with zero bottlenecks.
+---
+## **Command 8: `/fix-github-issue` - Automated Issue Resolution**
+**What It Does:** Reads GitHub issue, analyzes codebase, implements fix, writes tests, and creates PR-fully automated.
+**Time Saved:** Simple bug fixes drop from 2 hours to 20 minutes (83% reduction)
+**Why It Matters:** Your senior devs shouldn't spend hours on trivial bugs. This command handles routine fixes so humans focus on complex problems.
+**Copy-Paste Template:**
+```markdown
+---
+description: Automated bug fix implementation with tests
+argument-hint: &lt;issue-number&gt;
+---
+# Fix GitHub Issue #$ARGUMENTS
+1. **Fetch Issue Details:**
+   ```bash
+   gh issue view $ARGUMENTS --json title,body,labels</code></pre><p class="leading-8 mt-7"><strong>3. Analyze Problem:</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Extract error messages and stack traces<li class=mt-3>Identify affected files/functions<li class=mt-3>Search codebase for similar issues: <code class="p-1.5 bg-gray-300 dark:bg-gray-600">git log --all --grep="&lt;error-pattern&gt;"</code></ul><p class="leading-8 mt-7"><strong>4. Locate Root Cause:</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Read relevant files<li class=mt-3>Trace execution path<li class=mt-3>Identify faulty logic or assumptions</ul><p class="leading-8 mt-7"><strong>5. Implement Fix:</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Minimal code change that addresses root cause<li class=mt-3>Follow existing code style and patterns<li class=mt-3>Add defensive checks to prevent regression</ul><p class="leading-8 mt-7"><strong>6. Write Tests:</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Reproduction test (should fail before fix)<li class=mt-3>Regression test (should pass after fix)<li class=mt-3>Edge case tests</ul><p class="leading-8 mt-7"><strong>7. Verify Fix:</strong><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-bash">npm test                    # All tests pass npm run test:affected       # Affected tests pass</code></pre><p class="leading-8 mt-7"><strong>8. Create PR:</strong><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-bash">git checkout -b fix/issue-$ARGUMENTS git add -A git commit -m "fix: resolve #$ARGUMENTS" gh pr create --title "Fix: Issue #$ARGUMENTS" --body "Fixes #$ARGUMENTS"
+**Real-World Example:** Last week, this command fixed 7 low-priority bugs in 90 minutes total. Those bugs had been sitting in our backlog for 3 months because nobody wanted to context-switch for "small" issues. The automated fixes passed all code reviews on first submission.
+---
+## **Command 9: `/resolve-pr-comment` - Instant Review Response**
+**What It Does:** Reads PR comment, understands requested change, implements fix, and responds with explanation.
+**Time Saved:** Review feedback cycles drop from 24 hours to 15 minutes (98% reduction)
+**Why It Matters:** Slow review cycles kill momentum. Fast feedback loops keep features moving.
+**Copy-Paste Template:**
+```markdown
+---
+description: Address PR review comments with automated fixes
+argument-hint: &lt;pr-number&gt; &lt;comment-id&gt;
+---
+# Resolve PR Comment #$ARGUMENTS
+1. **Fetch Comment:**
+   ```bash
+   gh pr view $PR_NUMBER --json comments</code></pre><p class="leading-8 mt-7"><strong>9. Parse Request:</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Extract specific change requested<li class=mt-3>Identify affected files/lines<li class=mt-3>Understand reviewer's concern</ul><p class="leading-8 mt-7"><strong>10. Implement Change:</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Make requested modification<li class=mt-3>Ensure change aligns with reviewer's intent<li class=mt-3>Maintain code consistency</ul><p class="leading-8 mt-7"><strong>11. Run Related Tests:</strong><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-bash">npm run test:file &lt;affected-file&gt;</code></pre><ol class="pl-8 mt-2 list-decimal"><li class=mt-3><strong>Commit and Push:</strong></ol><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-perl">git add -A git commit -m "fix: address PR comment #$COMMENT_ID" git push</code></pre><p class="leading-8 mt-7"><strong>12. Reply to Comment:</strong><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-bash">gh pr comment $PR_NUMBER --body "✅ Addressed in commit &lt;commit-hash&gt;. [explanation of change]"
+**Review Velocity:** Before this command, review-to-merge time averaged 3.7 days. After? 18 hours. Reviewers leave comments, author (or the command) fixes them within hours, and PRs merge fast.
+
+---
+## **Command 10: `/commit` - Conventional Commit Messages**
+**What It Does:** Analyzes staged changes and generates conventional commit message with scope, description, and body.
+**Time Saved:** Eliminates decision paralysis on commit messages (5 minutes per commit)
+**Why It Matters:** Consistent commit history enables semantic versioning, automatic changelogs, and easy debugging. "Fixed stuff" tells you nothing 6 months later.
+**Copy-Paste Template:**
+```markdown
+---
+description: Generate conventional commit message from staged changes
+---
+# Generate Commit Message
+1. **Analyze Staged Changes:**
+   ```bash
+   git diff --cached --stat
+   git diff --cached</code></pre><p class="leading-8 mt-7"><strong>Determine Commit Type:</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3><code class="p-1.5 bg-gray-300 dark:bg-gray-600">feat</code>: New feature<li class=mt-3><code class="p-1.5 bg-gray-300 dark:bg-gray-600">fix</code>: Bug fix<li class=mt-3><code class="p-1.5 bg-gray-300 dark:bg-gray-600">docs</code>: Documentation changes<li class=mt-3><code class="p-1.5 bg-gray-300 dark:bg-gray-600">style</code>: Formatting, missing semicolons, etc.<li class=mt-3><code class="p-1.5 bg-gray-300 dark:bg-gray-600">refactor</code>: Code restructuring without behavior change<li class=mt-3><code class="p-1.5 bg-gray-300 dark:bg-gray-600">test</code>: Adding or fixing tests<li class=mt-3><code class="p-1.5 bg-gray-300 dark:bg-gray-600">chore</code>: Build process, dependencies, etc.</ul><ol class="pl-8 mt-2 list-decimal"><li class=mt-3><strong>Identify Scope:</strong></ol><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Extract primary module/component affected<li class=mt-3>Use existing scope conventions from recent commits</ul>
+<div class="items-center p-2 overflow-hidden border border-gray-300 mt-7">
+    <a rel="noopener follow" href="https://alirezarezvani.medium.com/97-of-developers-kill-their-claude-code-agents-in-the-first-10-minutes-heres-how-the-3-build-d2b6913f4cb2" target=_blank>
+        <div class="flex flex-row justify-between p-2 overflow-hidden">
+            <div class="flex flex-col justify-center p-2">
+                <h2 class="text-base font-bold text-black dark:text-gray-100">97% of Developers Kill Their Claude Code Agents in the First 10 Minutes (Here’s How The 3% Build…</h2>
+                <div class="block mt-2">
+                    <h3 class="text-sm text-grey-darker">The Context Window Catastrophe That Changes Everything</h3>
+                </div>
+                <div class=mt-5>
+                    <p class="text-xs text-grey-darker">medium.com</p>
+                </div>
+            </div>
+            <div class="relative flex h-40 flew-row w-60">
+                <div class="absolute inset-0 bg-center bg-cover" style="background-image: url('https://miro.medium.com/v2/resize:fit:320/1*ITShfAZVO3DQ7rvX_QFoaA.png'); background-repeat: no-repeat;" referrerpolicy=no-referrer></div>
+            </div>
+        </div>
+    </a>
+</div><p class="leading-8 mt-7"><strong>2. Generate Message:</strong><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-xml">&lt;type&gt;(&lt;scope&gt;): &lt;short description&gt;  &lt;detailed explanation&gt;  [optional footer: breaking changes, issue references]</code></pre><p class="leading-8 mt-7"><strong>3. Commit:</strong><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-sql">git commit -m "&lt;generated-message&gt;"</code></pre><p class="leading-8 mt-7"><strong>Example Output:</strong><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-sql">feat(auth): add OAuth2 provider support
+
+Implements OAuth2 authentication flow with support for Google and GitHub providers.
+- Add OAuth2 client configuration
+- Implement callback handler
+- Add user profile mapping
+- Include comprehensive tests for auth flow
+Closes #234
+*
+**Long-Term Win:** Six months of conventional commits enabled us to auto-generate our entire CHANGELOG.md, track which features shipped in which version, and debug production issues 3x faster by searching commit history semantically.
+---
+## **Power Workflows: Combining Commands**
+The real magic happens when you chain commands together into complete feature delivery pipelines.
+### **Workflow 1: Feature Development Pipeline**
+```bash
+/analyze-issue 456           # Generate implementation spec (15 min)
+/feature-scaffold user-auth  # Create project structure (2 min)
+/session-start "implement OAuth authentication per spec"  # Start tracked session
+[Development work]
+/security-scan              # Proactive security audit (8 min)
+/deploy-check               # Pre-deployment validation (12 min)
+/create-pr "feat: OAuth authentication support"  # Create comprehensive PR (3 min)
+/handover                   # Document for next shift</code></pre><p class="leading-8 mt-7"><strong>Result:</strong> Complete feature delivery in 6 hours vs. 2 days traditional workflow. <strong>That's 75% faster.</strong><h3 id=24c7 class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">Workflow 2: Bug Fix Speed Run</h3><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-bash">/fix-github-issue 789       # Auto-implement fix with tests (20 min)
+/commit                     # Generate conventional commit (1 min)
+/create-pr "fix: resolve data validation error"  # Create PR (3 min)
+/resolve-pr-comment 789 12  # Address review feedback (15 min)</code></pre><p class="leading-8 mt-7"><strong>Result:</strong> Bug-to-production in 40 minutes vs. 4 hours traditional. <strong>That's 83% faster.</strong><h3 id=8726 class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">Workflow 3: Code Review Optimization</h3><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-bash"># Reviewer runs:
+/analyze-issue 456          # Understand original requirements
+# Review PR against spec
+/resolve-pr-comment 123 45  # Author auto-fixes feedback
+# Merge approved</code></pre><p class="leading-8 mt-7"><strong>Result:</strong> Review cycles complete in hours, not days.<h3 id=7a42 class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">Implementation Guide: Get Started in 10 Minutes</h3><h3 id=7a71 class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">Quick Setup (Works Immediately)</h3><ol class="pl-8 mt-2 list-decimal"><li class=mt-3><strong>Choose Your Top 2 Pain Points:</strong></ol><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Slow code reviews? Start with <code class="p-1.5 bg-gray-300 dark:bg-gray-600">/create-pr</code> and <code class="p-1.5 bg-gray-300 dark:bg-gray-600">/resolve-pr-comment</code><li class=mt-3>Inconsistent code? Start with <code class="p-1.5 bg-gray-300 dark:bg-gray-600">/feature-scaffold</code> and <code class="p-1.5 bg-gray-300 dark:bg-gray-600">/commit</code><li class=mt-3>Production bugs? Start with <code class="p-1.5 bg-gray-300 dark:bg-gray-600">/security-scan</code> and <code class="p-1.5 bg-gray-300 dark:bg-gray-600">/deploy-check</code></ul><ol class="pl-8 mt-2 list-decimal"><li class=mt-3><strong>Copy Commands to Project:</strong></ol><pre class="flex flex-col justify-center border mt-7 dark:border-gray-700"><code class="p-2 bg-gray-100 dark:bg-gray-900 overflow-x-auto language-bash">mkdir -p .claude/commands cd .claude/commands # Copy 2 command templates from this article # Save as .md files (e.g., create-pr.md</code></pre><ol class="pl-8 mt-2 list-decimal"><li class=mt-3><strong>Customize for Your Stack:</strong></ol><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Replace file paths with your project structure<li class=mt-3>Update test commands for your framework<li class=mt-3>Adjust code style to match your conventions</ul><ol class="pl-8 mt-2 list-decimal"><li class=mt-3><strong>Test in Real Scenario:</strong></ol><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Pick a small, real task<li class=mt-3>Run command and review output<li class=mt-3>Refine template based on results</ul><ol class="pl-8 mt-2 list-decimal"><li class=mt-3><strong>Iterate Weekly:</strong></ol><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Add 1–2 new commands per week<li class=mt-3>Get team feedback<li class=mt-3>Adjust based on usage patterns</ul><h3 id=a604 class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">Team Adoption Strategy</h3><p class="leading-8 mt-3"><strong>Week 1: Foundation</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Introduce 2 commands to team<li class=mt-3>Run through example together<li class=mt-3>Collect feedback</ul><p class="leading-8 mt-7"><strong>Week 2–3: Building Momentum</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Add 3–4 more commands<li class=mt-3>Share success stories in standups<li class=mt-3>Create team-specific customizations</ul><p class="leading-8 mt-7"><strong>Month 2: Full Integration</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Document team conventions in commands<li class=mt-3>Measure time savings (before/after)<li class=mt-3>Optimize workflows based on metrics</ul><p class="leading-8 mt-7"><strong>Month 3: Scaling</strong><ul class="pl-8 mt-2 list-disc"><li class=mt-3>Share best practices with other teams<li class=mt-3>Create command library<li class=mt-3>Track productivity metrics formally</ul><h3 id=c39b class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">Common Pitfalls (And How to Avoid Them)</h3><h3 id=ccab class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">1. Over-Automating Too Early</h3><p class="leading-8 mt-3"><strong>Mistake:</strong> Creating 20 commands before understanding what you actually need.<p class="leading-8 mt-7"><strong>Fix:</strong> Start with your top 2 pain points. Use commands for 2 weeks. Then expand.<h3 id=c487 class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">2. Generic Commands That Don't Fit Your Stack</h3><p class="leading-8 mt-3"><strong>Mistake:</strong> Copy-pasting commands without customization.<p class="leading-8 mt-7"><strong>Fix:</strong> Every command should reference YOUR file paths, YOUR test frameworks, YOUR conventions. Spend 10 minutes customizing before first use.<h3 id=f6b9 class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">3. Not Reviewing AI-Generated Code</h3><p class="leading-8 mt-3"><strong>Mistake:</strong> Blindly trusting command output.<p class="leading-8 mt-7"><strong>Fix:</strong> Always review. These commands are force multipliers, not replacements for engineering judgment.<h3 id=eae9 class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">4. Skipping Team Buy-In</h3><p class="leading-8 mt-3"><strong>Mistake:</strong> Implementing commands solo, then wondering why team doesn't use them.<p class="leading-8 mt-7"><strong>Fix:</strong> Involve team in command design. Share wins early. Make commands solve THEIR problems.<h3 id=9d11 class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">5. No Iteration Cycle</h3><p class="leading-8 mt-3"><strong>Mistake:</strong> Create commands once, never update them.<p class="leading-8 mt-7"><strong>Fix:</strong> Review command effectiveness monthly. If a command hasn't been used in 2 weeks, delete it or improve it.</p>
+<div class="items-center p-2 overflow-hidden border border-gray-300 mt-7">
+    <a rel="noopener follow" href="https://alirezarezvani.medium.com/improving-frontend-design-through-claude-skills-breaking-free-from-ai-slop-2c9351d53ce4" target=_blank>
+        <div class="flex flex-row justify-between p-2 overflow-hidden">
+            <div class="flex flex-col justify-center p-2">
+                <h2 class="text-base font-bold text-black dark:text-gray-100">Improving Frontend Design Through Claude Skills: Breaking Free from AI Slop</h2>
+                <div class="block mt-2">
+                    <h3 class="text-sm text-grey-darker">Why Every AI-Generated Interface Looks Exactly the Same</h3>
+                </div>
+                <div class=mt-5>
+                    <p class="text-xs text-grey-darker">medium.com</p>
+                </div>
+            </div>
+            <div class="relative flex h-40 flew-row w-60">
+                <div class="absolute inset-0 bg-center bg-cover" style="background-image: url('https://miro.medium.com/v2/resize:fit:320/1*uwL11dLssviw4A0VyUdAcQ.png'); background-repeat: no-repeat;" referrerpolicy=no-referrer></div>
+            </div>
+        </div>
+    </a>
+</div><h3 id=7ff1 class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">The Reality Check: What This Actually Takes</h3><p class="leading-8 mt-3"><strong>Initial Setup Time:</strong> 2–3 hours to implement your first 3 commands<p class="leading-8 mt-7"><strong>Learning Curve:</strong> 1 week to feel comfortable, 1 month to see major productivity gains<p class="leading-8 mt-7"><strong>Maintenance:</strong> 30 minutes per month to refine commands based on usage<p class="leading-8 mt-7"><strong>Team Training:</strong> 1 hour onboarding session, then learning by doing<p class="leading-8 mt-7"><strong>ROI Timeline:</strong> Positive ROI by week 2, significant gains by month 2<p class="leading-8 mt-7">Is it worth it? Let me put it this way: <strong>We saved 127 hours last month.</strong> That's $9,525 in developer time — from a 3-hour initial investment.<h3 id=0ee9 class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">What's Next: Advanced Patterns</h3><p class="leading-8 mt-3">Once you've mastered these 10 commands, explore:<ol class="pl-8 mt-2 list-decimal"><li class=mt-3><strong>Multi-Agent Orchestration:</strong> Chain subagents for complex workflows<li class=mt-3><strong>Custom Testing Frameworks:</strong> Build command-driven TDD workflows<li class=mt-3><strong>Deployment Automation:</strong> Full CI/CD through commands<li class=mt-3><strong>Knowledge Base Integration:</strong> Commands that query team documentation<li class=mt-3><strong>Metrics Dashboard:</strong> Track command usage and time savings</ol><p class="leading-8 mt-7">I'll be covering advanced patterns in future articles. <a style="text-decoration: underline;" rel="" title="" href="https://claude.ai/chat/e86d4478-cff2-419b-8f88-5a1b4a7c5eb2#" target=_blank>Follow me on Medium</a> to see them first.<h3 id=c653 class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">The Bottom Line</h3><p class="leading-8 mt-3">These 10 commands didn't just make my team faster. They made us <strong>better</strong>:<ul class="pl-8 mt-2 list-disc"><li class=mt-3><strong>Fewer bugs</strong> because security/testing are automated<li class=mt-3><strong>Better documentation</strong> because handoffs are systematic<li class=mt-3><strong>Faster onboarding</strong> because scaffolding is consistent<li class=mt-3><strong>Less burnout</strong> because repetitive work is eliminated</ul><p class="leading-8 mt-7">The teams shipping 2–3x faster aren't working harder. They're working systematically.<p class="leading-8 mt-7"><strong>Your move:</strong> Pick 2 commands from this article. Implement them today. Track time saved for 1 week. Then come back and tell me what happened.<p class="leading-8 mt-7">I respond to every comment. What's your biggest development bottleneck right now?<h3 id=5fd5 class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">Resources</h3><ul class="pl-8 mt-2 list-disc"><li class=mt-3><strong>Complete Command Library:</strong> <a style="text-decoration: underline;" rel="" title="" href="https://github.com/awesome-claude-code" target=_blank>GitHub Repo</a> with all 10+ commands<li class=mt-3><strong>Claude Code Documentation:</strong> <a style="text-decoration: underline;" rel="" title="" href="https://docs.claude.com/en/docs/claude-code" target=_blank>Official Anthropic Docs</a><li class=mt-3><strong>Command Customization Guide:</strong> <a style="text-decoration: underline;" rel="" title="" href="https://claude.ai/chat/e86d4478-cff2-419b-8f88-5a1b4a7c5eb2#" target=_blank>My detailed walkthrough</a><li class=mt-3><strong>Team Adoption Playbook:</strong> <a style="text-decoration: underline;" rel="" title="" href="https://claude.ai/chat/e86d4478-cff2-419b-8f88-5a1b4a7c5eb2#" target=_blank>Free PDF download</a></ul>
+<div class="items-center p-2 overflow-hidden border border-gray-300 mt-7">
+    <a rel="noopener follow" href="https://github.com/alirezarezvani/claude-code-tresor/tree/main/commands" target=_blank>
+        <div class="flex flex-row justify-between p-2 overflow-hidden">
+            <div class="flex flex-col justify-center p-2">
+                <h2 class="text-base font-bold text-black dark:text-gray-100">claude-code-tresor/commands at main · alirezarezvani/claude-code-tresor</h2>
+                <div class="block mt-2">
+                    <h3 class="text-sm text-grey-darker">A world-class collection of Claude Code utilities: autonomous skills, expert agents, slash commands, and prompts that…</h3>
+                </div>
+                <div class=mt-5>
+                    <p class="text-xs text-grey-darker">github.com</p>
+                </div>
+            </div>
+            <div class="relative flex h-40 flew-row w-60">
+                <div class="absolute inset-0 bg-center bg-cover" style="background-image: url('https://miro.medium.com/v2/resize:fit:320/0*uX6_8ZV8BbbzyDXT'); background-repeat: no-repeat;" referrerpolicy=no-referrer></div>
+            </div>
+        </div>
+    </a>
+</div><p class="leading-8 mt-7"><em>✨ Thanks for reading! If you'd like more practical insights on AI and tech, hit </em><em><strong>subscribe</strong></em><em> to stay updated.</em><p class="leading-8 mt-7"><em>I'd also love to hear your thoughts — drop a comment with your ideas, questions, or even the kind of topics you'd enjoy seeing here next. Your input really helps shape the direction of this channel.</em><h3 id=279b class="font-bold font-sans break-normal text-gray-900 dark:text-gray-100 text-1xl md:text-2xl pt-12">About the Author</h3><p class="leading-8 mt-3"><em>Me, Alireza Rezvani work as a CTO @ an HealthTech startup in Berlin and architect AI development systems for my engineering and product teams. I write about turning individual expertise into collective infrastructure through practical automation.</em><p class="leading-8 mt-7"><strong>Connect: </strong><a style="text-decoration: underline;" rel="noopener ugc nofollow" title="" href="https://alirezarezvani.com/" target=_blank>Website</a><strong> |</strong> <a style="text-decoration: underline;" rel="noopener ugc nofollow" title="" href="https://www.linkedin.com/in/alirezarezvani/" target=_blank>LinkedIn</a>
+<strong>Read more on Medium: </strong><strong><a style="text-decoration: underline;" href="https://medium.com/u/b66488794c91">Reza Rezvani</a></strong><p class="leading-8 mt-7"><strong>Explore some of My </strong><strong><a style="text-decoration: underline;" rel="noopener ugc nofollow" title="" href="https://github.com/alirezarezvani" target=_blank>Claude Code Open Source Projects on GitHub</a></strong></p>
+        </div>
+        <div class="flex flex-wrap gap-2 mt-5">
+            <a title="Developer Productivity" target=_blank href="https://medium.com/tag/developer-productivity"><span class="px-2 py-1 text-xs text-green-500 bg-green-100 rounded-full dark:bg-green-800 dark:text-gray-100">#developer-productivity</span></a><a title="Claude Code" target=_blank href="https://medium.com/tag/claude-code"><span class="px-2 py-1 text-xs text-green-500 bg-green-100 rounded-full dark:bg-green-800 dark:text-gray-100">#claude-code</span></a><a title="Ai Tools" target=_blank href="https://medium.com/tag/ai-tools"><span class="px-2 py-1 text-xs text-green-500 bg-green-100 rounded-full dark:bg-green-800 dark:text-gray-100">#ai-tools</span></a><a title="Software Development" target=_blank href="https://medium.com/tag/software-development"><span class="px-2 py-1 text-xs text-green-500 bg-green-100 rounded-full dark:bg-green-800 dark:text-gray-100">#software-development</span></a><a title="Agentic Coding" target=_blank href="https://medium.com/tag/agentic-coding"><span class="px-2 py-1 text-xs text-green-500 bg-green-100 rounded-full dark:bg-green-800 dark:text-gray-100">#agentic-coding</span></a>
+        </div>
+        <div class="container w-full pt-12 mx-auto md:max-w-3xl"></div>
+    </div>
+    <script>
+document.addEventListener('DOMContentLoaded', (event) => {
+  hljs.highlightAll();
+
+  document.querySelectorAll('pre code').forEach((el) => {
+        code = el.textContent;
+        el = el.parentElement;
+        el.innerHTML = '<button class="p-1 bg-gray-300 hljs-copy dark:bg-zinc-800">Copy</button>' + el.innerHTML; // append copy button
+        el.getElementsByClassName('hljs-copy')[0].contentCopy = code;
+         el.getElementsByClassName('hljs-copy')[0].addEventListener("click", function () {
+             this.innerText = 'Copying..';
+             if (!navigator.userAgent.toLowerCase().includes('safari')) {
+                 navigator.clipboard.writeText(this.contentCopy);
+             } else {
+                 prompt("Clipboard (Select: ⌘+a > Copy:⌘+c)", this.contentCopy);
+             }
+             this.innerText = 'Copied!';
+             button = this;
+             setTimeout(function () {
+                 button.innerText = 'Copy';
+             }, 1500)
+         });
+});
+  });
+    </script>
+<div id=problemModal class="fixed inset-0 flex items-center justify-center hidden w-full h-full overflow-y-auto bg-black bg-opacity-50 modal" style="z-index: 999999">
+    <div class="w-11/12 max-h-screen mx-auto rounded shadow-lg modal-container md:max-w-xl">
+        <div class="px-6 py-4 my-8 text-left text-black bg-white modal-content dark:bg-gray-800 dark:text-white">
+            <h1 class="text-3xl font-bold">Reporting a Problem</h1>
+            <div class=mt-3>
+                <p>
+                    Sometimes we have problems displaying some Medium posts.
+                    <br>
+                    <br>
+                </p>
+                <p>If you have a problem that some images aren't loading - try using VPN. Probably you have problem with
+                    access to Medium CDN (or fucking Cloudflare's bot detection algorithms are blocking you).</p>
+            </div>
+            <form action=# method=POST class=mt-4 id=problem-form>
+                <div class=mb-4>
+                    <label for=problem-description class="block mb-2 font-bold text-gray-700 dark:text-white">Problem
+                        Description</label>
+                    <textarea id=problem-description name=problem-description placeholder="Describe your problem here..." class="w-full px-3 py-2 leading-tight text-gray-700 border rounded shadow appearance-none focus:outline-none focus:shadow-outline" rows=4 required=""></textarea>
+                </div>
+                <div>
+                    <button type=submit class="px-4 py-2 m-2 font-bold text-white bg-blue-500 rounded hover:bg-blue-700 focus:outline-none focus:shadow-outline">Submit</button>
+                    <button type=button class="px-4 py-2 m-2 font-bold text-white bg-gray-500 rounded modal-close hover:bg-gray-700 focus:outline-none focus:shadow-outline">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script>
+    tailwind.config = {
+        darkMode: 'class',
+    }
+
+    function changeTheme(themeName) {
+        // Source: https://stackoverflow.com/questions/59257368/how-to-dynamically-change-the-theme-using-highlight-js
+        console.log(`Applying theme: ${themeName}`);
+        const existingLink = document.querySelector('link[href*="highlight.js"]');
+        if (existingLink) {
+            existingLink.remove();
+        }
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = `https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/${themeName}.min.css`;
+        document.head.appendChild(link);
+        document.querySelector("span").textContent = themeName;
+    }
+
+    function navigateToOrigin() {
+        window.location.href = window.location.origin;
+    }
+
+    function updateThemeIcons() {
+        const isDarkMode = localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.getElementById('darkIcon').classList.toggle('hidden', !isDarkMode);
+        document.getElementById('lightIcon').classList.toggle('hidden', isDarkMode);
+    }
+
+    updateThemeIcons();
+
+    document.getElementById('darkModeToggle').addEventListener('click', function () {
+        const isDarkMode = localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (isDarkMode) {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.cssText = "--lightense-backdrop: white;";
+            localStorage.setItem("theme", "light");
+            changeTheme("a11y-light");
+        } else {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.cssText = "--lightense-backdrop: black;";
+            localStorage.setItem("theme", "dark");
+            changeTheme("androidstudio");
+        }
+        updateThemeIcons();
+    })
+
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+        //document.getElementById('darkIcon').classList.remove('hidden');
+        //document.getElementById('lightIcon').classList.add('hidden')
+        changeTheme("androidstudio");
+    } else {
+        document.documentElement.classList.remove('dark')
+        //document.getElementById('lightIcon').classList.remove('hidden');
+        //document.getElementById('darkIcon').classList.add('hidden');
+        changeTheme("a11y-light");
+    }
+</script>
+<script>
+    const openModalButton = document.getElementById('openProblemModal');
+    const closeModalButton = document.querySelector('.modal-close');
+    const modal = document.getElementById('problemModal');
+    const problemDescriptionInput = document.getElementById('problem-description');
+    const submitButton = document.querySelector('form button');
+    const body = document.querySelector('body');
+
+    openModalButton.addEventListener('click', () => {
+        body.classList.add('!overflow-hidden'); // Prevent scrolling on the body
+        modal.classList.remove('hidden');
+    });
+
+    closeModalButton.addEventListener('click', () => {
+        body.classList.remove('!overflow-hidden'); // Re-enable scrolling on the body
+        modal.classList.add('hidden');
+    });
+
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.classList.add('hidden');
+            body.classList.remove('!overflow-hidden');
+        }
+    });
+
+    function navigateNoCache() {
+        window.location.href = `/render-no-cache${window.location.pathname}`;
+    }
+
+    const submitForm = async (event) => {
+        event.preventDefault();
+
+        console.log('Form submiting is started!');
+        submitButton.disabled = true;
+
+        // Get the problem description from the input field
+        const problemDescription = problemDescriptionInput.value;
+        const currentPage = window.location.href;
+
+        try {
+            // Send a POST request to the "report-problem" API endpoint
+            const response = await fetch('/report-problem', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ description: problemDescription, page: currentPage }),
+            });
+
+            if (response.ok) {
+                // Report submitted successfully, you can add a success message or further actions here
+                console.log('Problem report submitted successfully.');
+                modal.classList.add('hidden'); // Close the modal
+            } else {
+                // Handle errors, such as non-200 responses
+                console.error('Failed to submit problem report.');
+                submitButton.disabled = false;
+            }
+        } catch (error) {
+            // Handle network errors or other exceptions
+            console.error('An error occurred:', error);
+            submitButton.disabled = false;
+        }
+    };
+
+    document.getElementById('problem-form').onsubmit = submitForm;
+</script>
+<script>
+    const h = document.documentElement, b = document.body;
+    const st = 'scrollTop';
+    const sh = 'scrollHeight';
+    const progress = document.getElementById('progress');
+    const header = document.getElementById('header');
+    const navcontent = document.getElementById('nav-content');
+
+    document.addEventListener('scroll', function () {
+        /* Refresh scroll % width */
+        const scroll = (h[st] || b[st]) / ((h[sh] || b[sh]) - h.clientHeight) * 100;
+        progress.style.setProperty('--scroll', scroll + '%');
+
+        /* Apply classes for slide in bar */
+        const shouldAddClass = window.scrollY > 10;
+    });
+
+    document.getElementById('nav-toggle').onclick = function () {
+        document.getElementById("nav-content").classList.toggle("hidden");
+    }
+
+    window.addEventListener('load', function () {
+        Lightense('img:not(.no-lightense)');
+    }, false);
+</script>
+<!-- <script>
+    var lazyLoadInstance = new LazyLoad({
+        callback_loaded: function (element) {
+            console.log(element);
+            console.log(element.tagName);
+            switch (element.tagName) {
+                case "IMG":
+                    console.log(`${element} is image, wrapping into lightense`);
+                    Lightense(element);
+                    break;
+                case "IFRAME":
+                    const resizeIframe = () => {
+                        console.log(`${element} is iframe, wrapping script`);
+                        let iframeHeight = element.contentWindow.document.body.scrollHeight;
+                        if (iframeHeight == 150) {
+                            iframeHeight = 500;
+                        }
+                        element.style.height = iframeHeight + 'px';
+                    };
+                    window.addEventListener('resize', resizeIframe);
+                    setInterval(resizeIframe, 4500);
+                    resizeIframe();
+                    break;
+            }
+        },
+        callback_error: (element) => {
+            console.log(element);
+            if (element.tagName === "IMG" && element.hasAttribute("data-src")) {
+                const srcAttribute = element.attributes["data-src"].value;
+                if (srcAttribute.startsWith("https://miro.medium.com/v2/")) {
+                    element.setAttribute("src", srcAttribute.replace("https://miro.medium.com/v2/", "https://freedium-mirror.cfd/@miro/v2/"));
+                }
+            }
+        }
+    });
+</script> -->
+<script>
+    function navigateToOrigin() {
+        window.location.href = window.location.origin;
+    }
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // Storage notification
+        const storageNotificationContainer = document.querySelector('.storage-notification-container');
+        const storageCloseButton = storageNotificationContainer ? storageNotificationContainer.querySelector('.storage-close-button') : null;
+        const storageFlagString = "showNotification-storage-20gb-2025";
+
+        function showStorageNotification() {
+            if (storageNotificationContainer && !localStorage.getItem(storageFlagString)) {
+                storageNotificationContainer.style.display = 'block';
+            }
+        }
+
+        function hideStorageNotification() {
+            if (!storageNotificationContainer) return;
+            localStorage.setItem(storageFlagString, 'false');
+            storageNotificationContainer.style.display = 'none';
+        }
+
+        if (storageCloseButton) {
+            storageCloseButton.addEventListener('click', hideStorageNotification);
+        }
+
+        // Show the storage notification by default
+        showStorageNotification();
+    });
+</script>
+
+
+</div>
